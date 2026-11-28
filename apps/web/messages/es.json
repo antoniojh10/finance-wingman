@@ -1027,5 +1027,11 @@
         "groupExists": "Ya existe un grupo con este nombre."
       }
     }
+  },
+  "offline": {
+    "title": "Sin conexión",
+    "description": "Finance Wingman necesita conexión para mostrar tus datos. Revisa tu red e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "banner": "Sin conexión. Las solicitudes pendientes se reintentarán al reconectar."
   }
 }

@@ -5,6 +5,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 
+import { OfflineBanner } from "@/components/offline-banner";
+import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 import { ThemeColorSync } from "@/components/theme-color-sync";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -37,6 +39,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <ThemeProvider nonce={nonce} attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider>
             <ThemeColorSync />
+            <ServiceWorkerRegistration />
+            <OfflineBanner />
             {children}
             <Toaster position="bottom-center" richColors />
           </NextIntlClientProvider>

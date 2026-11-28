@@ -1027,5 +1027,11 @@
         "groupExists": "A group with this name already exists."
       }
     }
+  },
+  "offline": {
+    "title": "You're offline",
+    "description": "Finance Wingman needs a connection to show your data. Check your network and try again.",
+    "retry": "Retry",
+    "banner": "You're offline. Pending requests will retry when you reconnect."
   }
 }
