@@ -15,6 +15,7 @@ import { getCurrentSession } from "@/lib/session";
 
 import { AssistantSteps } from "./assistant-steps";
 import { ExportDataCard } from "./export-data-card";
+import { InstallAppCard } from "./install-app-card";
 import { ProfileForm } from "./profile-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -102,6 +103,8 @@ export default async function SettingsPage() {
           <SectionLink href="/groceries" icon={ShoppingBasketIcon} title={t("nav.groceries")} description={t("settings.groceriesDescription")} />
           <SectionLink href="/subscriptions" icon={RepeatIcon} title={t("nav.subscriptions")} description={t("settings.subscriptionsDescription")} />
           <SectionLink href="/categories" icon={TagIcon} title={t("nav.categories")} description={t("settings.categoriesDescription")} />
+
+          <InstallAppCard />
 
           {workspace && <ExportDataCard />}
 
