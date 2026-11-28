@@ -2,12 +2,13 @@
 
 import { MailIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 
 import { requestLogin, verifyCode, type LoginState } from "@/app/actions/auth";
 import { Field } from "@/components/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { isStandalone } from "@/lib/pwa";
 
 /**
  * Two-step sign-in: request an email, then enter the 6-digit code (or click
@@ -18,6 +19,13 @@ export function LoginForm() {
   const [requestState, requestAction, requesting] = useActionState(requestLogin, { step: "email" } as LoginState);
   const [verifyState, verifyAction, verifying] = useActionState(verifyCode, { step: "code" } as LoginState);
   const [editingEmail, setEditingEmail] = useState(false);
+  const [standalone, setStandalone] = useState(false);
+
+  useEffect(() => {
+    // Detection needs browser APIs, so it runs after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStandalone(isStandalone());
+  }, []);
 
   const showCode = requestState.step === "code" && !editingEmail;
 
@@ -51,6 +59,11 @@ export function LoginForm() {
       <div className="grid gap-1.5">
         <h2 className="text-2xl font-bold tracking-tight">{t("checkEmail")}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("sentTo", { email: requestState.email ?? "" })}</p>
+        {standalone && (
+          <p role="note" className="rounded-2xl bg-primary/10 px-3.5 py-2.5 text-sm leading-relaxed font-semibold text-foreground">
+            {t("standaloneCodeHint")}
+          </p>
+        )}
       </div>
       <form action={verifyAction} className="grid gap-4">
         <input type="hidden" name="email" value={requestState.email ?? ""} />
