@@ -134,6 +134,8 @@ The web image sets `NODE_ENV=production`, which makes the session cookie
 - Sign in at `https://<web>` with an address from `INITIAL_USERS`.
 - Add `https://<api>/mcp` as a custom connector in Claude or ChatGPT
   (Settings in the web app shows the exact URL and steps).
+- Users can install the web app on their phones; see
+  [install-on-phone.md](install-on-phone.md).
 
 Manage users later with the API binary from a shell on the service:
 `/api users list|add|remove`.
