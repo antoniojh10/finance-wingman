@@ -45,6 +45,7 @@
     "verify": "Entrar",
     "verifying": "Entrando…",
     "useDifferentEmail": "Usar otro correo",
+    "standaloneCodeHint": "Escribe el código de 6 dígitos del correo. El enlace se abriría en tu navegador en lugar de en esta app.",
     "invalidEmail": "Escribe un correo electrónico válido.",
     "invalidCode": "El código no es válido o ya expiró.",
     "sendFailed": "No pudimos enviar el correo. Inténtalo de nuevo.",
@@ -261,6 +262,12 @@
     "exportDescription": "Descarga todo lo de este espacio de trabajo: cuentas, categorías, transacciones, pagos recurrentes, presupuestos y miembros.",
     "exportJson": "Descargar JSON",
     "exportCsv": "Descargar CSV (zip)",
+    "installTitle": "Instalar la app",
+    "installDescription": "Añade Finance Wingman a tu pantalla de inicio o escritorio para abrirla como cualquier otra app.",
+    "installInstalled": "Finance Wingman está instalada en este dispositivo.",
+    "installButton": "Instalar",
+    "installIos": "Toca el botón Compartir de Safari y elige \"Añadir a pantalla de inicio\".",
+    "installGeneric": "Abre el menú del navegador y elige \"Instalar app\" o \"Añadir a pantalla de inicio\".",
     "subscriptionsDescription": "Pagos recurrentes y sugerencias detectadas.",
     "activityDescription": "Quién cambió qué, desde la web o un asistente de IA.",
     "reportsDescription": "Compara tus gastos por categoría, mes a mes.",
@@ -1020,5 +1027,11 @@
         "groupExists": "Ya existe un grupo con este nombre."
       }
     }
+  },
+  "offline": {
+    "title": "Sin conexión",
+    "description": "Finance Wingman necesita conexión para mostrar tus datos. Revisa tu red e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "banner": "Sin conexión. Las solicitudes pendientes se reintentarán al reconectar."
   }
 }

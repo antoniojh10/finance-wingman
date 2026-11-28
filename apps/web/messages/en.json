@@ -45,6 +45,7 @@
     "verify": "Sign in",
     "verifying": "Signing in…",
     "useDifferentEmail": "Use a different email",
+    "standaloneCodeHint": "Type the 6-digit code from the email. The link would open your browser instead of this app.",
     "invalidEmail": "Enter a valid email address.",
     "invalidCode": "That code is invalid or has expired.",
     "sendFailed": "We couldn't send the email. Please try again.",
@@ -261,6 +262,12 @@
     "exportDescription": "Download everything in this workspace: accounts, categories, transactions, recurring items, budgets and members.",
     "exportJson": "Download JSON",
     "exportCsv": "Download CSV (zip)",
+    "installTitle": "Install the app",
+    "installDescription": "Add Finance Wingman to your home screen or desktop to open it like any other app.",
+    "installInstalled": "Finance Wingman is installed on this device.",
+    "installButton": "Install",
+    "installIos": "Tap the Share button in Safari, then choose \"Add to Home Screen\".",
+    "installGeneric": "Open your browser menu and choose \"Install app\" or \"Add to Home Screen\".",
     "subscriptionsDescription": "Recurring payments and detected suggestions.",
     "activityDescription": "Who changed what, from the web or an AI assistant.",
     "reportsDescription": "Compare your spending by category, month by month.",
@@ -1020,5 +1027,11 @@
         "groupExists": "A group with this name already exists."
       }
     }
+  },
+  "offline": {
+    "title": "You're offline",
+    "description": "Finance Wingman needs a connection to show your data. Check your network and try again.",
+    "retry": "Retry",
+    "banner": "You're offline. Pending requests will retry when you reconnect."
   }
 }
