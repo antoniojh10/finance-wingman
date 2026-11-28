@@ -68,3 +68,14 @@ test("sends security headers with a per-request CSP nonce", async ({ request }) 
   expect(nonce(csp)).toBeTruthy();
   expect(nonce(csp)).not.toBe(nonce(second.headers()["content-security-policy"]));
 });
+
+test("serves the web app manifest and icons signed out", async ({ request }) => {
+  const response = await request.get("/manifest.webmanifest", { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  const manifest = await response.json();
+  expect(manifest.display).toBe("standalone");
+  for (const icon of manifest.icons) {
+    const res = await request.get(icon.src, { maxRedirects: 0 });
+    expect(res.status()).toBe(200);
+  }
+});
