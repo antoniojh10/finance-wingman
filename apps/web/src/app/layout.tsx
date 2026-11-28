@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: { default: "Finance Wingman", template: "%s · Finance Wingman" },
   description: "Shared personal finances: accounts, expenses, income and transfers.",
   robots: { index: false },
+  appleWebApp: { capable: true, title: "Wingman", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

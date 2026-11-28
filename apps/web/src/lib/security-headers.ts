@@ -18,6 +18,10 @@ export function contentSecurityPolicy({ nonce, isDev }: SecurityHeadersOptions):
     "img-src 'self' blob: data:",
     "font-src 'self'",
     isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+    // 'strict-dynamic' makes script-src ignore 'self', so service workers
+    // and the manifest need their own directives.
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
