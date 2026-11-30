@@ -16,7 +16,7 @@ import { BalanceTrendChart } from "./balance-trend-chart";
  * The balance day by day for the month in view, one currency at a time,
  * with the projection to the month end when the month is not over.
  */
-export function BalanceTrendCard({ currencies }: { currencies: DailyCurrency[] }) {
+export function BalanceTrendCard({ currencies, today }: { currencies: DailyCurrency[]; today: string }) {
   const t = useTranslations("balanceTrend");
   const accounts = useTranslations("accounts");
   const appLocale = useLocale();
@@ -57,7 +57,7 @@ export function BalanceTrendCard({ currencies }: { currencies: DailyCurrency[] }
           </div>
         )}
         {data ? (
-          <BalanceTrendChart key={data.currency} data={data} />
+          <BalanceTrendChart key={data.currency} data={data} today={today} />
         ) : (
           <p className="py-2 text-sm text-muted-foreground" data-testid="balance-trend-empty">
             {t("empty")}

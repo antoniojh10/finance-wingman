@@ -31,7 +31,7 @@ const past = { projection: [], projection_basis: { average_daily_expense: 0, rec
 
 describe("BalanceTrendCard", () => {
   it("draws the real balance, the projection and its caption", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} today="2026-11-02" />);
     expect(screen.getByRole("heading", { name: "Balance trend" })).toBeInTheDocument();
     expect(screen.getByTestId("balance-trend-caption")).toHaveTextContent("Projected from pending recurring items and your average daily spending (€50.00/day)");
     expect(screen.getByTestId("balance-line")).toBeInTheDocument();
@@ -45,7 +45,7 @@ describe("BalanceTrendCard", () => {
 
   it("switches between currencies", async () => {
     const user = userEvent.setup();
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR"), currency("USD", { days: [day("2026-11-01", 5000), day("2026-11-02", 7000)] })]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR"), currency("USD", { days: [day("2026-11-01", 5000), day("2026-11-02", 7000)] })]} today="2026-11-02" />);
     expect(screen.getByRole("button", { name: "EUR" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("balance-trend-caption")).toHaveTextContent("€50.00/day");
     await user.click(screen.getByRole("button", { name: "USD" }));
@@ -54,15 +54,15 @@ describe("BalanceTrendCard", () => {
   });
 
   it("shows an empty state when no account has days in range", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { days: [], projection: [] })]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { days: [], projection: [] })]} today="2026-11-02" />);
     expect(screen.getByTestId("balance-trend-empty")).toHaveTextContent("No accounts with a balance in this period.");
     expect(screen.queryByTestId("balance-trend-chart")).not.toBeInTheDocument();
-    renderWithIntl(<BalanceTrendCard currencies={[]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[]} today="2026-11-02" />);
     expect(screen.getAllByTestId("balance-trend-empty")).toHaveLength(2);
   });
 
   it("shows only real balances for a past month", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", past)]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", past)]} today="2026-12-15" />);
     expect(screen.getByTestId("balance-line")).toBeInTheDocument();
     expect(screen.queryByTestId("projection-line")).not.toBeInTheDocument();
     expect(screen.queryByTestId("today-marker")).not.toBeInTheDocument();
@@ -71,8 +71,15 @@ describe("BalanceTrendCard", () => {
     expect(screen.queryByTestId("balance-trend-caption")).not.toBeInTheDocument();
   });
 
+  it("keeps today's marker on the last day of the month, when nothing is left to project", () => {
+    const november = Array.from({ length: 30 }, (_, i) => day(`2026-11-${String(i + 1).padStart(2, "0")}`, 100000));
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { ...past, days: november })]} today="2026-11-30" />);
+    expect(screen.getByTestId("today-marker")).toHaveTextContent("Today");
+    expect(screen.queryByTestId("projection-line")).not.toBeInTheDocument();
+  });
+
   it("shows only the projection for a future month", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { days: [] })]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { days: [] })]} today="2026-11-02" />);
     expect(screen.queryByTestId("balance-line")).not.toBeInTheDocument();
     expect(screen.getByTestId("projection-line")).toBeInTheDocument();
     expect(screen.queryByTestId("today-marker")).not.toBeInTheDocument();
@@ -80,14 +87,14 @@ describe("BalanceTrendCard", () => {
 
   it("draws a zero line when the balance crosses 0", () => {
     const negative = currency("EUR", { projection: [{ date: "2026-11-03", balance: -20000 }], projection_basis: { average_daily_expense: 0, recurring: [] } });
-    renderWithIntl(<BalanceTrendCard currencies={[negative]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[negative]} today="2026-11-02" />);
     expect(screen.getByTestId("zero-line")).toBeInTheDocument();
   });
 });
 
 describe("BalanceTrendChart interactions", () => {
   it("marks recurring occurrences and shows their name and amount on hover", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} today="2026-11-02" />);
     const dot = screen.getByRole("img", { name: /Rent, .*: -€450\.00/ });
     fireEvent.pointerEnter(dot);
     const tip = screen.getByRole("tooltip");
@@ -98,7 +105,7 @@ describe("BalanceTrendChart interactions", () => {
   });
 
   it("shows the day net on real days and a projected label on projected ones", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} today="2026-11-02" />);
     const overlay = screen.getByTestId("balance-trend-overlay");
     // The chart is 640px wide in jsdom: left 58, right 624, five days.
     fireEvent.pointerMove(overlay, { clientX: 58 + 566 / 4 });
@@ -117,7 +124,7 @@ describe("BalanceTrendChart interactions", () => {
   });
 
   it("moves between days with the arrow keys", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} />);
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR")]} today="2026-11-02" />);
     const overlay = screen.getByTestId("balance-trend-overlay");
     fireEvent.keyDown(overlay, { key: "ArrowRight" });
     expect(screen.getByRole("tooltip")).toHaveTextContent("€1,000.00");

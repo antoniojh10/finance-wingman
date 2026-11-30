@@ -20,7 +20,7 @@ const TOOLTIP_WIDTH = 210;
  * hollow dots on the pending recurring items. Plain SVG; a crosshair and
  * tooltip follow the pointer, and the arrow keys move it by day.
  */
-export function BalanceTrendChart({ data }: { data: DailyCurrency }) {
+export function BalanceTrendChart({ data, today }: { data: DailyCurrency; today: string }) {
   const t = useTranslations("balanceTrend");
   const appLocale = useLocale();
   const locale = intlLocale(isLocale(appLocale) ? appLocale : "en");
@@ -47,7 +47,8 @@ export function BalanceTrendChart({ data }: { data: DailyCurrency }) {
   const realCoords = todayIndex === null ? [] : coords.slice(0, todayIndex + 1);
   // The projection continues from today's point; a future month has no such point.
   const projectedCoords = projectionStart === null ? [] : coords.slice(Math.max(projectionStart - 1, 0));
-  const showToday = todayIndex !== null && projectionStart !== null;
+  // On the month's last day there is no projection, but the last real day is still today.
+  const showToday = todayIndex !== null && (projectionStart !== null || points[todayIndex].date === today);
 
   const move = (event: React.PointerEvent<SVGRectElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();

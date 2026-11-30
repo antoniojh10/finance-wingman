@@ -101,7 +101,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <BalanceOverview currencies={summary.currencies} />
 
-      <BalanceTrendCard currencies={expectData(monthDailyRes).currencies} />
+      <BalanceTrendCard currencies={expectData(monthDailyRes).currencies} today={todayDate} />
 
       <SubscriptionsCard
         upcoming={expectData(upcomingRes).items}
