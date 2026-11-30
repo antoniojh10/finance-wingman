@@ -72,7 +72,8 @@ describe("BalanceTrendCard", () => {
   });
 
   it("keeps today's marker on the last day of the month, when nothing is left to project", () => {
-    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", past)]} today="2026-11-02" />);
+    const november = Array.from({ length: 30 }, (_, i) => day(`2026-11-${String(i + 1).padStart(2, "0")}`, 100000));
+    renderWithIntl(<BalanceTrendCard currencies={[currency("EUR", { ...past, days: november })]} today="2026-11-30" />);
     expect(screen.getByTestId("today-marker")).toHaveTextContent("Today");
     expect(screen.queryByTestId("projection-line")).not.toBeInTheDocument();
   });
